@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrow_private_apps_title">App visibility</string>
+    <string name="arrow_private_apps_summary">Limit which installed apps other apps can discover. System apps and the default launcher are exempt. Sharing and links may stop working.</string>
+    <string name="arrow_private_apps_error">Could not save app visibility settings.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrow_network_title">Network restriction</string>
+    <string name="arrow_network_dialog">Block network access</string>
+    <string name="arrow_network_summary">Block Wi-Fi and mobile data for selected apps, even when open. Apps sharing a UID are excluded.</string>
+    <string name="arrow_network_empty">No eligible apps found.</string>
+    <string name="arrow_network_unavailable">Unavailable · uncheck to forget</string>
+    <string name="arrow_network_warning">Network restrictions may be inactive. Check the ROM build and firewall logs.</string>
+    <string name="arrow_network_error">Could not save network restrictions.</string>
+</resources>

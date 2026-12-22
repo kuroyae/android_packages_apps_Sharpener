@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrow_private_apps_title">Quyền hiển thị ứng dụng</string>
+    <string name="arrow_private_apps_summary">Hạn chế ứng dụng khác tìm thấy các ứng dụng đã chọn. Ứng dụng hệ thống và trình khởi chạy mặc định vẫn thấy chúng. Chia sẻ và mở liên kết có thể bị ảnh hưởng.</string>
+    <string name="arrow_private_apps_error">Không lưu được tùy chọn hiển thị ứng dụng.</string>
+</resources>

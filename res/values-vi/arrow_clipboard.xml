@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrow_clipboard_title">Kiểm soát bảng nhớ tạm</string>
+    <string name="arrow_clipboard_dialog">Chặn ứng dụng đọc bảng nhớ tạm</string>
+    <string name="arrow_clipboard_summary">Ứng dụng đã chọn vẫn có thể sao chép nhưng không thể đọc bảng nhớ tạm. Bạn có thể không dán được nội dung vào các ứng dụng này.</string>
+    <string name="arrow_clipboard_empty">Không có ứng dụng phù hợp.</string>
+    <string name="arrow_clipboard_error">Không thể truy cập một số quyền đọc bảng nhớ tạm. Mở lại danh sách để kiểm tra.</string>
+</resources>

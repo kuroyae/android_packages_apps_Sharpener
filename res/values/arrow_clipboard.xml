@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrow_clipboard_title">Clipboard control</string>
+    <string name="arrow_clipboard_dialog">Block clipboard reads</string>
+    <string name="arrow_clipboard_summary">Selected apps can still copy text, but cannot read the clipboard. Pasting into them may stop working.</string>
+    <string name="arrow_clipboard_empty">No eligible apps found.</string>
+    <string name="arrow_clipboard_error">Could not access some clipboard permissions. Reopen the list to check the current settings.</string>
+</resources>

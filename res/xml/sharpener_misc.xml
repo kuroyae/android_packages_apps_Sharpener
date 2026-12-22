@@ -18,6 +18,13 @@
     android:title="@string/sharpener_misc_title"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
 
+    <com.arrow.support.preferences.PrivatePackagesPreference
+        android:key="arrow_private_packages"
+        android:title="@string/arrow_private_apps_title"
+        android:dialogTitle="@string/arrow_private_apps_title"
+        android:summary="@string/arrow_private_apps_summary"
+        android:persistent="false" />
+
     <!-- Sidebar -->
     <Preference
         android:key="sidebar"
@@ -41,6 +48,13 @@
         android:summary="@string/ignore_window_secure_summary"
         android:defaultValue="false"/>    
 
+    <com.arrow.support.preferences.NetworkRestrictionPreference
+        android:key="arrow_network_blocked_packages"
+        android:title="@string/arrow_network_title"
+        android:dialogTitle="@string/arrow_network_dialog"
+        android:summary="@string/arrow_network_summary"
+        android:persistent="false" />
+
     <com.arrow.support.preferences.GlobalSettingSwitchPreference
           android:key="pie_animation_style"
           android:title="@string/pie_animation_style_title"
@@ -53,5 +67,12 @@
         android:title="@string/cache_cleaner_title"
         android:summary="@string/cache_cleaner_summary"
         android:defaultValue="false" />      
+
+    <com.arrow.support.preferences.ClipboardControlPreference
+        android:key="arrow_clipboard_control"
+        android:title="@string/arrow_clipboard_title"
+        android:dialogTitle="@string/arrow_clipboard_dialog"
+        android:summary="@string/arrow_clipboard_summary"
+        android:persistent="false" />
 
 </PreferenceScreen>

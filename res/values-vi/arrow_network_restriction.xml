@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrow_network_title">Hạn chế mạng</string>
+    <string name="arrow_network_dialog">Chặn truy cập mạng</string>
+    <string name="arrow_network_summary">Chặn Wi-Fi và dữ liệu di động của ứng dụng đã chọn, kể cả khi đang mở. Không áp dụng cho ứng dụng dùng chung UID.</string>
+    <string name="arrow_network_empty">Không có ứng dụng phù hợp.</string>
+    <string name="arrow_network_unavailable">Không khả dụng · bỏ chọn để xóa</string>
+    <string name="arrow_network_warning">Quy tắc chặn mạng có thể chưa hoạt động. Hãy kiểm tra bản ROM và nhật ký tường lửa.</string>
+    <string name="arrow_network_error">Không lưu được thiết lập chặn mạng.</string>
+</resources>

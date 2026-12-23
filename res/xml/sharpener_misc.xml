@@ -30,6 +30,8 @@
         android:title="@string/arrow_private_apps_title"
         android:dialogTitle="@string/arrow_private_apps_title"
         android:summary="@string/arrow_private_apps_summary"
+        android:positiveButtonText="@android:string/ok"
+        android:negativeButtonText="@android:string/cancel"
         android:persistent="false" />
 
     <!-- Sidebar -->
@@ -60,6 +62,8 @@
         android:title="@string/arrow_network_title"
         android:dialogTitle="@string/arrow_network_dialog"
         android:summary="@string/arrow_network_summary"
+        android:positiveButtonText="@android:string/ok"
+        android:negativeButtonText="@android:string/cancel"
         android:persistent="false" />
 
     <com.arrow.support.preferences.GlobalSettingSwitchPreference
@@ -80,6 +84,8 @@
         android:title="@string/arrow_clipboard_title"
         android:dialogTitle="@string/arrow_clipboard_dialog"
         android:summary="@string/arrow_clipboard_summary"
+        android:positiveButtonText="@android:string/ok"
+        android:negativeButtonText="@android:string/cancel"
         android:persistent="false" />
 
 </PreferenceScreen>

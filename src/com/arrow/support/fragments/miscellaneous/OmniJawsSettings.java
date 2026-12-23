@@ -84,6 +84,10 @@ public class OmniJawsSettings extends SettingsPreferenceFragment implements
             getAvailableWeatherIconPacks(entries, values);
             mWeatherIconPack.setEntries(entries.toArray(new String[entries.size()]));
             mWeatherIconPack.setEntryValues(values.toArray(new String[values.size()]));
+            if (values.isEmpty()) {
+                mWeatherIconPack.setEnabled(false);
+                return;
+            }
 
             int valueIndex = mWeatherIconPack.findIndexOfValue(settingHeaderPackage);
             if (valueIndex == -1) {
@@ -141,6 +145,16 @@ public class OmniJawsSettings extends SettingsPreferenceFragment implements
                 label = r.activityInfo.packageName;
             }
             entries.add(label);
+        }
+    }
+
+    /** Returns whether the weather service that these settings control is installed. */
+    public static boolean isAvailable(Context context) {
+        try {
+            context.getPackageManager().getPackageInfo(WEATHER_SERVICE_PACKAGE, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
         }
     }
 

@@ -39,6 +39,7 @@ import java.util.Locale;
 import android.text.TextUtils;
 import android.view.View;
 
+import com.arrow.support.fragments.miscellaneous.OmniJawsSettings;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.Utils;
 import android.util.Log;
@@ -55,7 +56,9 @@ public class MiscSettings extends SettingsPreferenceFragment implements OnPrefer
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         addPreferencesFromResource(R.xml.sharpener_misc);
-        PreferenceScreen prefScreen = getPreferenceScreen();
+        if (!OmniJawsSettings.isAvailable(getContext())) {
+            removePreference("omnijaws_settings");
+        }
     }
 
     @Override

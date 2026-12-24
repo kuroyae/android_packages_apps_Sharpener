@@ -32,6 +32,7 @@ final class DuckRkpController {
     private final SettingsPreferenceFragment mFragment;
     private final Runnable mOnKeyboxChanged;
     private final boolean mOwner;
+    private final Preference mCategory;
     private final SwitchPreference mToggle;
     private final Preference mProvision;
     private final Preference mStatus;
@@ -58,6 +59,7 @@ final class DuckRkpController {
         mFragment = fragment;
         mOnKeyboxChanged = onKeyboxChanged;
         mOwner = UserHandle.myUserId() == UserHandle.USER_SYSTEM;
+        mCategory = fragment.findPreference("ts_rkp_category");
         mToggle = fragment.findPreference("ts_rkp_enabled");
         mProvision = fragment.findPreference("ts_rkp_provision");
         mStatus = fragment.findPreference("ts_rkp_status");
@@ -75,6 +77,8 @@ final class DuckRkpController {
     }
 
     void start() {
+        // Wait for the first complete snapshot before showing the section.
+        if (mCategory != null) mCategory.setVisible(false);
         if (mToggle != null) mToggle.setEnabled(false);
         if (mProvision != null) mProvision.setEnabled(false);
         if (mDiagnostics != null) {
@@ -166,6 +170,12 @@ final class DuckRkpController {
             SpoofUtils.runOnUi(() -> {
                 mRefreshing = false;
                 if (!mFragment.isAdded()) return;
+                // A failed poll says nothing about hardware support.
+                if (result == null || !result.containsKey("available")
+                        || !result.containsKey("enabled")) {
+                    render();
+                    return;
+                }
                 Bundle previous = mState;
                 mState = result;
                 render();
@@ -209,9 +219,10 @@ final class DuckRkpController {
         boolean imported = current != null && current.getBoolean("imported");
         boolean enabled = current != null && current.getBoolean("enabled");
         boolean busy = current != null && current.getBoolean("busy");
+        if (mCategory != null) mCategory.setVisible(mOwner && (available || enabled));
         if (mToggle != null) {
             mToggle.setChecked(enabled);
-            mToggle.setEnabled(mOwner && (available || enabled) && !imported && !mChanging);
+            mToggle.setEnabled(mOwner && (enabled || (available && !imported)) && !mChanging);
         }
         if (mProvision != null) {
             long retryAfter = current != null ? current.getLong("retry_after_ms", 0L) : 0L;
